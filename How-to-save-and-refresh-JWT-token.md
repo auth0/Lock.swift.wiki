@@ -1,6 +1,6 @@
 When an authentication is performed with the `offline_scope` included, it will return a `refresh_token` that can be used to request a new JWT token and avoid asking the user his/her credentials.
 
-> We are using [UICKeyChainStore](https://github.com/kishikawakatsumi/UICKeyChainStore) handle iOS Keychain access but you can use the library of your choice.
+> We are using [UICKeyChainStore](https://github.com/kishikawakatsumi/UICKeyChainStore) to handle iOS Keychain access but you can use the library of your choice (or implement your own).
 
 First thing we need to do is store both the `id_token` and `refresh_token` in the iOS Keychain after a successful authentication.
 
