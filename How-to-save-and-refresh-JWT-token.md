@@ -64,12 +64,16 @@ Can read/write values stored in the group **ABC1234DEF.mysharedgroup**
 
 In your project you'll need to add an entitlements file for each app declaring the access group. You can do it in capabilities tab of the project's target (under the label Keychain Sharing), just turn it on and add only the group name (without the Bundle Seed Id).
 
-Here's an example to store/retrieve values of the keychain from multiple apps.
-
+To obtain a value form the Keychain:
 ```objc
 UICKeyChainStore *store = [UICKeyChainStore keyChainStoreWithService:@"Auth0" accessGroup:@"ABC1234DEF.mysharedgroup"];
 NSString *refreshToken = [store stringForKey:@"refresh_token"];
-... Do some stuff ...
+```
+
+To store a value in the Keychain:
+```objc
+UICKeyChainStore *store = [UICKeyChainStore keyChainStoreWithService:@"Auth0" accessGroup:@"ABC1234DEF.mysharedgroup"];
 [store setString:auth0User.refreshToken forKey:@"refresh_token"];
 [store synchronize];
 ```
+
