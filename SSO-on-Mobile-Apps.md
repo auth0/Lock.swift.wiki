@@ -29,3 +29,5 @@ UICKeyChainStore *store = [UICKeyChainStore keyChainStoreWithService:@"Auth0" ac
 [store setString:auth0User.refreshToken forKey:@"refresh_token"];
 [store synchronize];
 ```
+
+You can now learn how to use the stored `refresh_token` with your app to be able to call an API securely in [this other guide](https://github.com/auth0/Auth0.iOS/wiki/How-to-save-and-refresh-JWT-token)
