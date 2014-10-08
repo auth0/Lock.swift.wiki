@@ -1,0 +1,129 @@
+For this tutorial, you need to create a new account in [Auth0](https://www.auth0.com) and setup a new application. We will then implement mobile auth.
+
+1.  Add the following dependencies to your project using Cocoapods:
+    ```ruby
+pod "Auth0.iOS", "~> 1.0"
+    ```
+
+2. Add in your app's Info plist your ClientId and Tenant with the keys `Auth0ClientId` and `Auth0Tenant`
+
+3. Create a `UIViewController` for the Login Screen and declare `IBOutlet` for *username* and *password*.
+  ```objc
+  @property (weak, nonatomic) IBOutlet UILabel *usernameLabel;
+  @property (weak, nonatomic) IBOutlet UILabel *passwordLabel;
+  ```
+  > **Note**: The Layout of the ViewController's view is up to you!. We only need these two outlets to fetch username and password.
+
+4. Declare an `IBAction` method to perform the login and    implement it calling Auth0 Database Login
+  ```objc
+  - (IBAction)loginUser:(id)sender;
+  ```
+
+  ```objc
+  - (void)loginUser:(id)sender {
+    //Validate User and Password
+    //Show some feedback to the user. e.g: a spinner.
+    A0APIClient *client = [A0APIClient sharedClient];
+    A0APIClientAuthenticationSuccess success = ^(A0UserProfile *profile, A0Token *token) {
+      NSLog(@"We did it!. Logged in with Auth0!.");
+    };
+    A0APIClientError *error = ^(NSError *error){
+      NSLog(@"Oops something went wrong: %@", error);
+    };
+    [client loginWithUsername:self.username.text
+                     password:self.password.text
+                   parameters:nil
+                      success:success
+                      failure:failure];
+  }
+  ```
+
+6. In your Sign up `UIViewController` add the following to sign up users with Auth0 Database connection:
+  ```objc
+  @property (weak, nonatomic) IBOutlet UILabel *usermname;
+  @property (weak, nonatomic) IBOutlet UILabel *password;
+  @property (weak, nonatomic) IBOutlet UILabel *repeatPassword;
+
+  - (IBAction)signUpUser:(id)sender;
+  ```
+  ```objc
+  - (void)signUpUser:(id)sender {
+    //Validate User, password and repeat password.
+    //Show some feedback to the user. e.g: a spinner.
+    A0APIClient *client = [A0APIClient sharedClient];
+    A0APIClientAuthenticationSuccess success = ^(A0UserProfile *profile, A0Token *token) {
+      NSLog(@"We did it!. Signed up and logged in with Auth0!.");
+    };
+    A0APIClientError *error = ^(NSError *error){
+      NSLog(@"Oops something went wrong: %@", error);
+    };
+    [client signUpWithUsername:self.username.text
+                      password:self.password.text
+                loginOnSuccess:YES
+                    parameters:nil
+                       success:success
+                       failure:failure];
+  }
+  ```
+> More details about the parameters you can use check [this wiki page](https://github.com/auth0/Auth0.iOS/wiki/Sending-authentication-parameters).
+
+After that, you may want to save the user's token to be able to use them later, you can find how to do it [here](https://github.com/auth0/Auth0.iOS/wiki/How-to-save-and-refresh-JWT-token).
+
+## Social Authentication
+1. Register a new _URL Type_ with the following scheme
+`a0$<clientId>`.
+
+2. Add the following lines to your `AppDelegate.m`
+  ```objc
+  #import <Auth0.iOS/Auth0.h>
+
+  - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
+      return [[A0SocialAuthenticator sharedInstance] handleURL:url sourceApplication:sourceApplication];
+  }
+  ```
+
+3. Configure Facebook Native Login (Only once in your `AppDelegate.m`)
+  ```objc
+  A0FacebookAuthenticator *facebook = [A0FacebookAuthenticator newAuthenticationWithDefaultPermissions];
+  [[A0SocialAuthenticator sharedInstance] registerSocialAuthenticatorProvider:facebook];
+  ```
+  > **Note**: You need to configure your iOS App for Facebook, please check [this guide](https://github.com/auth0/Auth0.iOS#facebook) for more information.
+
+4. Configure Twitter Native Login
+  ```objc
+  NSString *twitterApiKey = ... //Remember to obfuscate your api key
+NSString *twitterApiSecret = ... //Remember to obfuscate your api secret
+  A0TwitterAuthenticator *twitter = [A0TwitterAuthenticator newAuthenticationWithKey:twitterApiKey andSecret:twitterApiSecret];
+  [[A0SocialAuthenticator sharedInstance] registerSocialAuthenticatorProvider:twitter];
+  ```
+4. Load Auth0 Connections from Auth0
+  ```objc
+  A0APIClient *client = [A0APIClient sharedClient];
+  A0APIClientError *error = ^(NSError *error){
+    NSLog(@"Oops something went wrong: %@", error);
+  };
+  [client fetchAppInfoWithSuccess:nil failure:failure];
+  ```
+
+5. Call Native or Safari Authentication.
+  ```objc
+  A0APIClient *client = [A0APIClient sharedClient];
+  A0Application *application = client.application;
+  __block A0Strategy *strategy;
+  [application.availableSocialOrEnterpriseStrategies enumerateObjectsUsingBlock:^(A0Strategy *str, NSUInteger idx, BOOL *stop) {
+      if ([str.name isEqualToString:@"facebook"]) {
+          strategy = str;
+          *stop = YES;
+      }
+  }];
+  A0APIClientAuthenticationSuccess success = ^(A0UserProfile *profile, A0Token *token) {
+    NSLog(@"We did it!. Signed up and logged in with Auth0!.");
+  };
+  A0APIClientError *error = ^(NSError *error){
+    NSLog(@"Oops something went wrong: %@", error);
+  };
+  [[A0IdentityProviderAuthenticator sharedInstance] authenticateForStrategy:strategy
+                                                                  parameters:nil
+                                                                     success:success
+                                                                     failure:failure];
+  ```
