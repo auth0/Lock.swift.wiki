@@ -115,7 +115,7 @@ NSString *twitterApiSecret = ... //Remember to obfuscate your api secret
     }];
   ```
 
-5. Call Native or Safari Authentication.
+5. Authenticate with a social connection
   ```objc
   A0APIClient *client = [A0APIClient sharedClient];
   A0Application *application = client.application;
