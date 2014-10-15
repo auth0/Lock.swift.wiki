@@ -7,6 +7,15 @@ pod "Auth0.iOS", "~> 1.0"
 
 2. Add in your app's Info plist your ClientId and Tenant with the keys `Auth0ClientId` and `Auth0Tenant`
 
+3. In your `AppDelegate.m` inside the method `-application:didFinishLaunchingWithOptions` load your **Auth0** app information from the server:
+    ```objc
+    [[A0APIClient sharedClient] fetchAppInfoWithSuccess:^(A0Application *application) {
+      //You don't need to store this object. It's stored for you inside A0APIClient
+      NSLog(@"Your Auth0 app information: %@.", application);
+    } failure:^(NSError *error) {
+      NSLog(@"Oops something went wrong: %@", error);
+    }];
+    ```
 3. Create a `UIViewController` for the Login Screen and declare `IBOutlet` for *username* and *password*.
   ```objc
   @property (weak, nonatomic) IBOutlet UILabel *usernameLabel;
