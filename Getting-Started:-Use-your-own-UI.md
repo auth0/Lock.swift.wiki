@@ -23,7 +23,7 @@ pod "Auth0.iOS", "~> 1.0"
   ```
   > **Note**: The Layout of the ViewController's view is up to you!. We only need these two outlets to fetch username and password.
 
-4. Declare an `IBAction` method to perform the login and    implement it calling Auth0 Database Login
+4. Declare an `IBAction` method to perform the login and implement it calling Auth0 Database Login
   ```objc
   - (IBAction)loginUser:(id)sender;
   ```
@@ -91,27 +91,28 @@ After that, you may want to save the user's token to be able to use them later, 
   }
   ```
 
-3. Configure Facebook Native Login (Only once in your `AppDelegate.m`)
+3. Configure Facebook Native Login (Only once in your `AppDelegate.m` `-application:didFinishLaunchingWithOptions`)
   ```objc
   A0FacebookAuthenticator *facebook = [A0FacebookAuthenticator newAuthenticationWithDefaultPermissions];
-  [[A0SocialAuthenticator sharedInstance] registerSocialAuthenticatorProvider:facebook];
+  [[A0IdentityProviderAuthenticator sharedInstance] registerAuthenticationProvider:facebook];
   ```
   > **Note**: You need to configure your iOS App for Facebook, please check [this guide](https://github.com/auth0/Auth0.iOS#facebook) for more information.
 
-4. Configure Twitter Native Login
+4. Configure Twitter Native Login (Only once in your `AppDelegate.m` `-application:didFinishLaunchingWithOptions`)
   ```objc
   NSString *twitterApiKey = ... //Remember to obfuscate your api key
 NSString *twitterApiSecret = ... //Remember to obfuscate your api secret
   A0TwitterAuthenticator *twitter = [A0TwitterAuthenticator newAuthenticationWithKey:twitterApiKey andSecret:twitterApiSecret];
-  [[A0SocialAuthenticator sharedInstance] registerSocialAuthenticatorProvider:twitter];
+  [[A0IdentityProviderAuthenticator sharedInstance] registerAuthenticationProvider:twitter];
   ```
-4. Load Auth0 Connections from Auth0
+4. Configure A0IdentityProviderAuthenticator with your App's social connections (Only once in your `AppDelegate.m` `-application:didFinishLaunchingWithOptions`)
   ```objc
-  A0APIClient *client = [A0APIClient sharedClient];
-  A0APIClientError *error = ^(NSError *error){
-    NSLog(@"Oops something went wrong: %@", error);
-  };
-  [client fetchAppInfoWithSuccess:nil failure:failure];
+    [[A0APIClient sharedClient] fetchAppInfoWithSuccess:^(A0Application *application) {
+      NSLog(@"Your Auth0 app information: %@.", application);
+      [[A0IdentityProviderAuthenticator sharedInstance] configureForApplication:application];
+    } failure:^(NSError *error) {
+      NSLog(@"Oops something went wrong: %@", error);
+    }];
   ```
 
 5. Call Native or Safari Authentication.
