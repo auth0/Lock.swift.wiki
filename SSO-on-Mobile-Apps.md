@@ -19,15 +19,24 @@ In your project you'll need to add an entitlements file for each app declaring t
 
 To obtain a value form the Keychain:
 ```objc
-UICKeyChainStore *store = [UICKeyChainStore keyChainStoreWithService:@"Auth0" accessGroup:@"ABC1234DEF.mysharedgroup"];
-NSString *refreshToken = [store stringForKey:@"refresh_token"];
+SimpleKeychain *keychain = [SimpleKeychain keychainWithService:@"Auth0" accessGroup:@"ABC1234DEF.mysharedgroup"];
+NSString *refreshToken = [keychain stringForKey:@"refresh_token"];
+```
+```swift
+let keychain = SimpleKeychain.keychainWithService("Auth0", accessGroup:"ABC1234DEF.mysharedgroup")
+let refreshToken = keychain.stringForKey("refresh_token")
 ```
 
 To store a value in the Keychain:
 ```objc
-UICKeyChainStore *store = [UICKeyChainStore keyChainStoreWithService:@"Auth0" accessGroup:@"ABC1234DEF.mysharedgroup"];
-[store setString:auth0User.refreshToken forKey:@"refresh_token"];
-[store synchronize];
+SimpleKeychain *keychain = [SimpleKeychain keychainWithService:@"Auth0" accessGroup:@"ABC1234DEF.mysharedgroup"];
+[keychain setString:auth0User.refreshToken forKey:@"refresh_token"];
 ```
+```swift
+let keychain = SimpleKeychain.keychainWithService("Auth0", accessGroup:"ABC1234DEF.mysharedgroup")
+keychain.setString(auth0User.refreshToken, forKey:"refresh_token")
+```
+
+> This examples our a Keychain wrapper `SimpleKeychain`. For more information on how to use it please go to it's [Github repo](https://github.com/auth0/SimpleKeychain)
 
 You can now learn how to use the stored `refresh_token` with your app to be able to call an API securely in [this other guide](https://github.com/auth0/Auth0.iOS/wiki/How-to-save-and-refresh-JWT-token)
