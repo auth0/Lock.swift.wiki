@@ -30,7 +30,8 @@ NSString* refreshToken = [keychain stringForKey: @"refresh_token"];
     //Everything its OK!
 } failure:^(NSError *error) {
     [keychain clearAll];
-    //Show Login
+    //refresh_token is no longer valid. 
+    //You should show ask the user to login again!.
 }];
 ```
 
