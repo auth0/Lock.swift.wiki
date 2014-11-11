@@ -2,7 +2,7 @@ For this tutorial, you need to create a new account in [Auth0](https://www.auth0
 
 1.  Add the following dependencies to your project using Cocoapods:
     ```ruby
-pod "Auth0.iOS", "~> 1.0"
+pod "Lock", "~> 1.4"
     ```
 
 2. Add in your app's Info plist your ClientId and Tenant with the keys `Auth0ClientId` and `Auth0Tenant`
@@ -84,7 +84,7 @@ After that, you may want to save the user's token to be able to use them later, 
 
 2. Add the following lines to your `AppDelegate.m`
   ```objc
-  #import <Auth0.iOS/Auth0.h>
+  #import <Lock/Lock.h>
 
   - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
       return [[A0SocialAuthenticator sharedInstance] handleURL:url sourceApplication:sourceApplication];
