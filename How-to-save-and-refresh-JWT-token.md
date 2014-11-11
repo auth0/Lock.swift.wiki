@@ -6,7 +6,7 @@ credentials again.
 First thing we need to do is store the `id_token`, `refresh_token` and `profile` in the iOS Keychain after a successful authentication.
 
 ```objc
-A0AuthenticationViewController *controller = [[A0AuthenticationViewController alloc] init];
+A0LockViewController *controller = [[A0LockViewController alloc] init];
 @weakify(self);
 controller.onAuthenticationBlock = ^(A0UserProfile *profile, A0Token *token) {
    @strongify(self);
