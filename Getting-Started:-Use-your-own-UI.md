@@ -3,6 +3,8 @@ For this tutorial, you need to create a new account in [Auth0](https://www.auth0
 1.  Add the following dependencies to your project using Cocoapods:
     ```ruby
 pod "Lock/Core", "~> 1.4"
+pod "Lock/Facebook" #If you need FB integration
+pod "Lock/Twitter" #If you need Twitter integration
     ```
 
 2. Add in your app's Info plist your ClientId and Tenant with the keys `Auth0ClientId` and `Auth0Tenant`
