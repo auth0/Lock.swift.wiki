@@ -2,7 +2,7 @@ For this tutorial, you need to create a new account in [Auth0](https://www.auth0
 
 1.  Add the following dependencies to your project using Cocoapods:
     ```ruby
-pod "Lock", "~> 1.4"
+pod "Lock/Core", "~> 1.4"
     ```
 
 2. Add in your app's Info plist your ClientId and Tenant with the keys `Auth0ClientId` and `Auth0Tenant`
