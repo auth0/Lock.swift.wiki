@@ -11,10 +11,20 @@ let myAwesomeTheme = A0Theme()
 A0Theme.sharedInstance().registerTheme(myAwesomeTheme)
 ```
 
-## How to configure `A0Theme`
+## How to configure your Theme
 
 **Lock**'s UI is composed of several parts that can be customised
 Here is a list of the available values that can be customised:
+
+[[Lock-UI-Parts.png]]
+
+You can either configure some type of properties which are:
+
+* Color: `UIColor` instance.
+* Image: `NSString` with image name.
+* Font: `UIFont` instance.
+
+This is the list of properties that can be customized:
 
 ###Primary Button
 * A0ThemePrimaryButtonNormalColor
@@ -36,12 +46,16 @@ Here is a list of the available values that can be customised:
 ###Title
 * A0ThemeTitleFont
 * A0ThemeTitleTextColor
+
+###Icon
 * A0ThemeIconBackgroundColor
 * A0ThemeIconImageName
+
+###Background
 * A0ThemeScreenBackgroundColor
 * A0ThemeScreenBackgroundImageName
 
-###Other
+###Message & Description
 * A0ThemeSeparatorTextColor
 * A0ThemeDescriptionFont
 * A0ThemeDescriptionTextColor
