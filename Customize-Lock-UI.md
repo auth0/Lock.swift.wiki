@@ -1,5 +1,19 @@
-Lock UI can be customised by registering color and image for specific UI parts in `A0Theme`.
+Lock UI can be customised by creating your own `A0Theme` and overriding the default one before displaying `A0LockViewController`:
 
+```objc
+A0Theme *myAwesomeTheme = [[A0Theme alloc] init];
+//Customize your theme
+[[A0Theme sharedInstance] registerTheme:myAwesomeTheme];
+```
+```swift
+let myAwesomeTheme = A0Theme()
+//Customize your theme
+A0Theme.sharedInstance().registerTheme(myAwesomeTheme)
+```
+
+## How to configure `A0Theme`
+
+**Lock**'s UI is composed of several parts that can be customised
 Here is a list of the available values that can be customised:
 
 ###Primary Button
@@ -31,4 +45,3 @@ Here is a list of the available values that can be customised:
 * A0ThemeSeparatorTextColor
 * A0ThemeDescriptionFont
 * A0ThemeDescriptionTextColor
-
