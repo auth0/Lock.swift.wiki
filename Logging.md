@@ -8,7 +8,7 @@ By default all log messages are disabled but you can enable them in your `AppDel
 [A0LockLogger logError];
 ```
 ```swift
-A0LockLogger.logError();
+A0LockLogger.logError()
 ```
 
 Or if you want to all debug messages:
@@ -17,7 +17,7 @@ Or if you want to all debug messages:
 [A0LockLogger logAll];
 ```
 ```swift
-A0LockLogger.logAll();
+A0LockLogger.logAll()
 ```
 > If you are already using `CocoaLumberjack`, you need to enable __Lock__'s log after you register CocoaLumberjack's loggers.
 
