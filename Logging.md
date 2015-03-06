@@ -1,5 +1,28 @@
-Lock logs serveral useful debugging information using [CocoaLumberjack](https://github.com/CocoaLumberjack/CocoaLumberjack). By default all log messages are disabled but you can enable them following these steps:
+__Lock__ logs serveral useful debugging information using [CocoaLumberjack](https://github.com/CocoaLumberjack/CocoaLumberjack). 
 
+> If you are using a Lock version older than `1.10.0` please check [here](#old-version-logging)
+
+By default all log messages are disabled but you can enable them in your `AppDelegate.m` (or `AppDelegate.swift`), for example if you want __Lock__'s error messages just add this line:
+
+```objc
+[A0LockLogger logError];
+```
+```swift
+A0LockLogger.logError();
+```
+
+Or if you want to all debug messages:
+
+```objc
+[A0LockLogger logAll];
+```
+```swift
+A0LockLogger.logAll();
+```
+> If you are already using `CocoaLumberjack`, you need to enable __Lock__'s log after you register CocoaLumberjack's loggers.
+
+
+###Old version logging
 Go to `A0Logging.h` and change the `auth0LogLevel` variable with the Log Level you'll want to see. for example:
 ```objc
 static const int auth0LogLevel = LOG_LEVEL_ALL;
