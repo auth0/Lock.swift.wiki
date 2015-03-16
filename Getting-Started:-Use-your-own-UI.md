@@ -2,7 +2,7 @@ For this tutorial, you need to create a new account in [Auth0](https://www.auth0
 
 1.  Add the following dependencies to your project using Cocoapods:
     ```ruby
-pod "Lock/Core", "~> 1.7"
+pod "Lock/Core", "~> 1.10"
 pod "Lock/Facebook" #If you need FB integration
 pod "Lock/Twitter" #If you need Twitter integration
     ```
@@ -119,23 +119,14 @@ NSString *twitterApiSecret = ... //Remember to obfuscate your api secret
 
 5. Authenticate with a social connection
   ```objc
-  A0APIClient *client = [A0APIClient sharedClient];
-  A0Application *application = client.application;
-  __block A0Strategy *strategy;
-  [application.availableSocialOrEnterpriseStrategies enumerateObjectsUsingBlock:^(A0Strategy *str, NSUInteger idx, BOOL *stop) {
-      if ([str.name isEqualToString:@"facebook"]) {
-          strategy = str;
-          *stop = YES;
-      }
-  }];
   A0APIClientAuthenticationSuccess success = ^(A0UserProfile *profile, A0Token *token) {
     NSLog(@"We did it!. Signed up and logged in with Auth0!.");
   };
   A0APIClientError *error = ^(NSError *error){
     NSLog(@"Oops something went wrong: %@", error);
   };
-  [[A0IdentityProviderAuthenticator sharedInstance] authenticateForStrategy:strategy
-                                                                  parameters:nil
-                                                                     success:success
-                                                                     failure:failure];
+  [[A0IdentityProviderAuthenticator sharedInstance] authenticateForStrategyName:A0StrategyNameFacebook
+                                                                     parameters:nil
+                                                                        success:success
+                                                                        failure:failure];
   ```
