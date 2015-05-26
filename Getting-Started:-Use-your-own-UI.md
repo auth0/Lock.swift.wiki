@@ -3,15 +3,20 @@ For this tutorial, you need to create a new account in [Auth0](https://www.auth0
 1.  Add the following dependencies to your project using Cocoapods:
     ```ruby
 pod "Lock/Core", "~> 1.10"
-pod "Lock/Facebook" #If you need FB integration
-pod "Lock/Twitter" #If you need Twitter integration
+pod "Lock-Facebook", "~> 2.0" #If you need FB integration
+pod "Lock-Twitter", "~> 1.0" #If you need Twitter integration
     ```
 
-2. Add in your app's Info plist your ClientId and Tenant with the keys `Auth0ClientId` and `Auth0Tenant`
+2. Add in your app's Info plist your ClientId and Domain with the keys `Auth0ClientId` and `Auth0Domain`
 
+3. Instantiate `A0Lock` and keep a reference to it either in your AppDelegate or other object
+    ```objc
+self.lock = [A0Lock newLock];
+    ```
 3. In your `AppDelegate.m` inside the method `-application:didFinishLaunchingWithOptions` load your **Auth0** app information from the server:
     ```objc
-    [[A0APIClient sharedClient] fetchAppInfoWithSuccess:^(A0Application *application) {
+    A0Lock *lock = ... //Get your Lock instance
+    [[lock.apiClient] fetchAppInfoWithSuccess:^(A0Application *application) {
       //You don't need to store this object. It's stored for you inside A0APIClient
       NSLog(@"Your Auth0 app information: %@.", application);
     } failure:^(NSError *error) {
@@ -34,7 +39,8 @@ pod "Lock/Twitter" #If you need Twitter integration
   - (void)loginUser:(id)sender {
     //Validate User and Password
     //Show some feedback to the user. e.g: a spinner.
-    A0APIClient *client = [A0APIClient sharedClient];
+    A0Lock *lock = ... //Get your Lock instance
+    A0APIClient *client = [lock apiClient];
     A0APIClientAuthenticationSuccess success = ^(A0UserProfile *profile, A0Token *token) {
       NSLog(@"We did it!. Logged in with Auth0!.");
     };
@@ -61,7 +67,8 @@ pod "Lock/Twitter" #If you need Twitter integration
   - (void)signUpUser:(id)sender {
     //Validate User, password and repeat password.
     //Show some feedback to the user. e.g: a spinner.
-    A0APIClient *client = [A0APIClient sharedClient];
+    A0Lock *lock = ... //Get your Lock instance
+    A0APIClient *client = [lock apiClient];
     A0APIClientAuthenticationSuccess success = ^(A0UserProfile *profile, A0Token *token) {
       NSLog(@"We did it!. Signed up and logged in with Auth0!.");
     };
@@ -89,14 +96,16 @@ After that, you may want to save the user's token to be able to use them later, 
   #import <Lock/Lock.h>
 
   - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
-      return [[A0SocialAuthenticator sharedInstance] handleURL:url sourceApplication:sourceApplication];
+    A0Lock *lock = ... //Get your Lock instance
+    return [lock handleURL:url sourceApplication:sourceApplication];
   }
   ```
 
 3. Configure Facebook Native Login (Only once in your `AppDelegate.m` `-application:didFinishLaunchingWithOptions`)
   ```objc
+  A0Lock *lock = ... //Get your Lock instance
   A0FacebookAuthenticator *facebook = [A0FacebookAuthenticator newAuthenticationWithDefaultPermissions];
-  [[A0IdentityProviderAuthenticator sharedInstance] registerAuthenticationProvider:facebook];
+  [lock registerAuthenticators:@[facebook]];
   ```
   > **Note**: You need to configure your iOS App for Facebook, please check [this guide](https://github.com/auth0/Auth0.iOS#facebook) for more information.
 
@@ -105,11 +114,13 @@ After that, you may want to save the user's token to be able to use them later, 
   NSString *twitterApiKey = ... //Remember to obfuscate your api key
 NSString *twitterApiSecret = ... //Remember to obfuscate your api secret
   A0TwitterAuthenticator *twitter = [A0TwitterAuthenticator newAuthenticationWithKey:twitterApiKey andSecret:twitterApiSecret];
-  [[A0IdentityProviderAuthenticator sharedInstance] registerAuthenticationProvider:twitter];
+  A0Lock *lock = ... //Get your Lock instance
+  [lock registerAuthenticators:@[twitter]];
   ```
 4. Configure A0IdentityProviderAuthenticator with your App's social connections (Only once in your `AppDelegate.m` `-application:didFinishLaunchingWithOptions`)
   ```objc
-    [[A0APIClient sharedClient] fetchAppInfoWithSuccess:^(A0Application *application) {
+    A0Lock *lock = ... //Get your Lock instance
+    [[lock apiClient] fetchAppInfoWithSuccess:^(A0Application *application) {
       NSLog(@"Your Auth0 app information: %@.", application);
       [[A0IdentityProviderAuthenticator sharedInstance] configureForApplication:application];
     } failure:^(NSError *error) {
@@ -125,7 +136,8 @@ NSString *twitterApiSecret = ... //Remember to obfuscate your api secret
   A0APIClientError *error = ^(NSError *error){
     NSLog(@"Oops something went wrong: %@", error);
   };
-  [[A0IdentityProviderAuthenticator sharedInstance] authenticateForStrategyName:A0StrategyNameFacebook
+  A0Lock *lock = ... //Get your Lock instance
+  [[lock identityProviderAuthenticator] authenticateForStrategyName:A0StrategyNameFacebook
                                                                      parameters:nil
                                                                         success:success
                                                                         failure:failure];
