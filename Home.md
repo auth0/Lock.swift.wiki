@@ -1,1 +1,2 @@
-Welcome to the Auth0.iOS wiki!
+# CONTENT MOVED
+This content has moved to https://auth0.com/docs/libraries/lock-ios
